@@ -1,577 +1,285 @@
+import { useEffect, useRef } from "react";
 import "./App.css";
 
+const projects = [
+  {
+    number: "01",
+    type: "RAG / AI ASSISTANT",
+    title: "University\nKnowledge Assistant",
+    description:
+      "An AI-powered knowledge assistant combining institutional documents, retrieval-augmented generation and web information into a practical conversational experience.",
+    tags: ["RAG", "FastAPI", "LLMs", "Python"],
+    href: "https://github.com/kabalac/AIFIP-KarthiBS-ISE-UniversityAssistantRAG",
+    visual: "rag",
+  },
+  {
+    number: "02",
+    type: "AGENTIC AI / AUTOMATION",
+    title: "PrinciFlow\nAI",
+    description:
+      "An intelligent workflow concept for communication, action management and follow-up — designed around turning information into timely action.",
+    tags: ["Agentic AI", "Automation", "Workflows"],
+    href: "#contact",
+    visual: "flow",
+  },
+  {
+    number: "03",
+    type: "RESEARCH / INTELLIGENT SYSTEMS",
+    title: "AI Research\n& Experiments",
+    description:
+      "Research and experimentation across deep learning, NLP, anomaly detection and practical intelligent systems.",
+    tags: ["Deep Learning", "NLP", "Research"],
+    href: "#research",
+    visual: "research",
+  },
+];
+
+const capabilities = [
+  ["01", "GENERATIVE AI", "LLMs · RAG · Embeddings · Agents"],
+  ["02", "INTELLIGENT SYSTEMS", "Deep Learning · NLP · Computer Vision"],
+  ["03", "AI ENGINEERING", "Python · FastAPI · React · APIs"],
+  ["04", "AUTOMATION", "Workflows · Tool use · Process design"],
+];
+
 function App() {
+  const progressRef = useRef(null);
+  const cursorRef = useRef(null);
+  const cursorDotRef = useRef(null);
+
+  useEffect(() => {
+    const reveal = () => {
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("is-visible");
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+      document.documentElement.style.setProperty("--scroll-y", `${window.scrollY * 0.08}px`);
+    };
+
+    const onPointerMove = (event) => {
+      if (!cursorRef.current || !cursorDotRef.current) return;
+      cursorRef.current.style.transform = `translate3d(${event.clientX - 18}px, ${event.clientY - 18}px, 0)`;
+      cursorDotRef.current.style.transform = `translate3d(${event.clientX - 3}px, ${event.clientY - 3}px, 0)`;
+    };
+
+    const onPointerOver = (event) => {
+      const target = event.target.closest("a, button, .project-card, .capability-row");
+      if (target) document.body.classList.add("cursor-active");
+    };
+
+    const onPointerOut = (event) => {
+      const target = event.target.closest("a, button, .project-card, .capability-row");
+      if (target) document.body.classList.remove("cursor-active");
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("mouseover", onPointerOver);
+    window.addEventListener("mouseout", onPointerOut);
+    onScroll();
+    reveal();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("mouseover", onPointerOver);
+      window.removeEventListener("mouseout", onPointerOut);
+    };
+  }, []);
+
   return (
     <div className="app">
-
-      {/* =====================================================
-          NAVIGATION
-      ===================================================== */}
+      <div className="scroll-progress" ref={progressRef} />
+      <div className="cursor" ref={cursorRef} />
+      <div className="cursor-dot" ref={cursorDotRef} />
+      <div className="noise" />
 
       <nav className="navbar">
-
-        <div className="brand">
+        <a className="brand" href="#top" aria-label="Karthi Balasundaram home">
           <span className="brand-mark">KB</span>
           <span className="brand-name">Karthi Balasundaram</span>
-        </div>
-
+        </a>
         <div className="nav-links">
           <a href="#about">About</a>
-          <a href="#skills">Skills</a>
+          <a href="#capabilities">Capabilities</a>
           <a href="#work">Work</a>
           <a href="#research">Research</a>
-          <a href="#contact">Contact</a>
         </div>
-
-        <a className="nav-button" href="#contact">
-          Let's Connect
-        </a>
-
+        <a className="nav-button magnetic" href="#contact">Let's Connect <span>↗</span></a>
       </nav>
 
+      <main id="top">
+        <section className="hero cinematic-section">
+          <div className="hero-grid" />
+          <div className="hero-glow glow-one" />
+          <div className="hero-glow glow-two" />
 
-      {/* =====================================================
-          HERO
-      ===================================================== */}
-
-      <main className="hero">
-
-        <div className="hero-glow glow-one"></div>
-        <div className="hero-glow glow-two"></div>
-
-        <div className="hero-content">
-
-          <p className="eyebrow">
-            AI ENGINEER · EDUCATOR · BUILDER
-          </p>
-
-          <h1>
-            I build <span>intelligent</span>
-            <br />
-            systems that matter.
-          </h1>
-
-          <p className="hero-description">
-            I'm Karthi Balasundaram — an AI-focused engineer and
-            educator building practical solutions with Artificial
-            Intelligence, Deep Learning, LLMs, RAG and Agentic AI.
-          </p>
-
-          <div className="hero-buttons">
-
-            <a href="#work" className="primary-button">
-              Explore My Work
-              <span>↗</span>
-            </a>
-
-            <a href="#contact" className="secondary-button">
-              Let's Connect
-            </a>
-
+          <div className="hero-content">
+            <p className="eyebrow hero-eyebrow reveal">AI ENGINEER · EDUCATOR · BUILDER</p>
+            <h1 className="hero-title">
+              <span className="hero-line reveal">I BUILD</span>
+              <span className="hero-line hero-accent reveal reveal-delay-1">INTELLIGENT</span>
+              <span className="hero-line reveal reveal-delay-2">EXPERIENCES.</span>
+            </h1>
+            <div className="hero-bottom reveal reveal-delay-3">
+              <p className="hero-description">
+                Karthi Balasundaram — building practical systems with Artificial Intelligence,
+                Deep Learning, Generative AI, RAG, Agentic AI and automation.
+              </p>
+              <a href="#work" className="hero-cta magnetic">Explore the work <span>↓</span></a>
+            </div>
           </div>
 
-          <div className="hero-tags">
-            <span>Artificial Intelligence</span>
-            <span>Deep Learning</span>
-            <span>LLMs & RAG</span>
-            <span>Agentic AI</span>
-            <span>Automation</span>
+          <div className="ai-orbit" aria-hidden="true">
+            <div className="orbit orbit-one" />
+            <div className="orbit orbit-two" />
+            <div className="orbit orbit-three" />
+            <div className="orbit-node node-one" />
+            <div className="orbit-node node-two" />
+            <div className="orbit-node node-three" />
+            <div className="orbit-core"><span>AI</span></div>
           </div>
 
-          <p className="hero-note">
-            Turning AI research and ideas into practical products.
-          </p>
+          <div className="hero-meta">
+            <span>01 / 06</span>
+            <span>SCROLL TO EXPLORE</span>
+          </div>
+        </section>
 
-        </div>
+        <section id="about" className="statement-section cinematic-section">
+          <div className="section-kicker reveal">01 — THE PERSON BEHIND THE SYSTEMS</div>
+          <div className="statement-wrap">
+            <h2 className="statement-title reveal">
+              Engineer by mindset.<br />
+              <span>Educator by passion.</span>
+            </h2>
+            <div className="statement-copy reveal reveal-delay-1">
+              <p>
+                I work at the intersection of engineering, artificial intelligence and education —
+                turning emerging technologies into useful systems people can actually interact with.
+              </p>
+              <p>
+                I build, teach and research with a practical mindset: understand the problem first,
+                choose the right intelligence, then make the result useful.
+              </p>
+            </div>
+          </div>
+        </section>
 
+        <section id="capabilities" className="capabilities-section cinematic-section">
+          <div className="section-heading reveal">
+            <p className="section-kicker">02 — WHAT I BUILD</p>
+            <h2>Intelligence,<br /><span>made useful.</span></h2>
+          </div>
 
-        {/* AI ORBIT */}
+          <div className="capability-list">
+            {capabilities.map(([number, title, detail]) => (
+              <div className="capability-row reveal" key={number}>
+                <span className="capability-number">{number}</span>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+                <span className="capability-arrow">↗</span>
+              </div>
+            ))}
+          </div>
 
-        <div className="ai-orbit">
-          <div className="orbit orbit-one"></div>
-          <div className="orbit orbit-two"></div>
-          <div className="orbit-core"></div>
-        </div>
+          <div className="ticker" aria-hidden="true">
+            <div className="ticker-track">
+              <span>RAG</span><i>✦</i><span>AGENTS</span><i>✦</i><span>AUTOMATION</span><i>✦</i><span>GENERATIVE AI</span><i>✦</i>
+              <span>RAG</span><i>✦</i><span>AGENTS</span><i>✦</i><span>AUTOMATION</span><i>✦</i><span>GENERATIVE AI</span><i>✦</i>
+            </div>
+          </div>
+        </section>
 
+        <section id="work" className="work-section cinematic-section">
+          <div className="section-heading work-heading reveal">
+            <p className="section-kicker">03 — SELECTED WORK</p>
+            <h2>Systems I've<br /><span>built.</span></h2>
+            <p className="section-description">A few practical experiments and products where AI moves from an idea into an actual workflow.</p>
+          </div>
+
+          <div className="project-stack">
+            {projects.map((project) => (
+              <article className="project-card reveal" key={project.number}>
+                <div className="project-info">
+                  <div className="project-topline"><span>{project.number}</span><span>{project.type}</span></div>
+                  <h3>{project.title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3>
+                  <p>{project.description}</p>
+                  <div className="card-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                  <a className="project-link magnetic" href={project.href} target={project.href.startsWith("http") ? "_blank" : undefined} rel={project.href.startsWith("http") ? "noopener noreferrer" : undefined}>
+                    {project.href.startsWith("http") ? "View project" : "Explore"} <span>↗</span>
+                  </a>
+                </div>
+                <div className={`project-visual ${project.visual}`} aria-hidden="true">
+                  {project.visual === "rag" && <><div className="visual-label">RETRIEVE</div><div className="doc doc-a" /><div className="doc doc-b" /><div className="doc doc-c" /><div className="visual-core">LLM</div><div className="visual-line line-a" /><div className="visual-line line-b" /></>}
+                  {project.visual === "flow" && <><div className="flow-node">INPUT</div><div className="flow-line" /><div className="flow-node active">AI</div><div className="flow-line" /><div className="flow-node">ACTION</div><div className="flow-orbit" /></>}
+                  {project.visual === "research" && <><div className="research-grid-art" /><div className="research-pulse" /><span className="research-code">MODEL / DATA / SIGNAL</span></>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="research" className="research-section cinematic-section">
+          <div className="research-intro reveal">
+            <p className="section-kicker">04 — RESEARCH & IDEAS</p>
+            <h2>Always<br /><span>exploring.</span></h2>
+          </div>
+          <div className="research-content">
+            <p className="research-lead reveal">My research and experimentation focus on how intelligent systems can move beyond demos and become useful in real-world settings.</p>
+            <div className="research-items">
+              <div className="research-item reveal"><span>01</span><div><h3>Deep Learning & NLP</h3><p>Exploring modern architectures, language understanding and practical model applications.</p></div></div>
+              <div className="research-item reveal"><span>02</span><div><h3>Anomaly & Voice Phishing Detection</h3><p>Researching intelligent approaches for detecting unusual patterns and voice-based threats.</p></div></div>
+              <div className="research-item reveal"><span>03</span><div><h3>Generative AI Systems</h3><p>Studying retrieval, agents and automation patterns that make LLM applications more reliable and useful.</p></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="philosophy-section cinematic-section">
+          <div className="philosophy-bg">THINK<br />BUILD<br />TEACH</div>
+          <div className="philosophy-content reveal">
+            <p className="section-kicker">05 — HOW I THINK</p>
+            <h2>I don't just build AI.<br /><span>I make it useful.</span></h2>
+            <div className="process-line">
+              <span>UNDERSTAND</span><i>→</i><span>DESIGN</span><i>→</i><span>BUILD</span><i>→</i><span>TEST</span><i>→</i><span>IMPROVE</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="contact-section cinematic-section">
+          <div className="contact-glow" />
+          <div className="contact-content reveal">
+            <p className="section-kicker">06 — LET'S CONNECT</p>
+            <h2>Have an idea?<br /><span>Let's build it.</span></h2>
+            <p>Open to AI opportunities, collaborations, consulting projects and ideas worth building.</p>
+            <div className="contact-actions">
+              <a href="mailto:karthibala414@gmail.com" className="primary-button magnetic">Let's work together <span>↗</span></a>
+              <a href="https://www.linkedin.com/in/karthiakapeace" target="_blank" rel="noopener noreferrer" className="secondary-button magnetic">LinkedIn <span>↗</span></a>
+              <a href="https://github.com/kabalac/" target="_blank" rel="noopener noreferrer" className="secondary-button magnetic">GitHub <span>↗</span></a>
+            </div>
+          </div>
+          <div className="contact-mark" aria-hidden="true"><div /><div /><div /><span>KB</span></div>
+        </section>
       </main>
 
-
-      {/* =====================================================
-          WHAT I BUILD
-      ===================================================== */}
-
-      <section id="about" className="about-section">
-
-        <div className="about-intro">
-
-          <p className="eyebrow">A LITTLE ABOUT ME</p>
-
-          <h2>
-            Engineer by mindset.
-            <br />
-            <span>Educator by passion.</span>
-          </h2>
-
-          <p className="about-description">
-            I'm Karthi Balasundaram, an AI-focused engineer and educator
-            passionate about turning emerging AI technologies into
-            practical, meaningful solutions.
-          </p>
-
-          <p className="about-description">
-            My work sits at the intersection of Artificial Intelligence,
-            Deep Learning, LLMs, RAG, Agentic AI and automation — while
-            my teaching and research keep me constantly exploring
-            what comes next.
-          </p>
-
-        </div>
-
-
-        <div className="about-highlights">
-
-          <div className="about-highlight">
-            <span>01</span>
-            <div>
-              <h3>Build</h3>
-              <p>
-                Practical AI systems and intelligent workflows
-                that solve real problems.
-              </p>
-            </div>
-          </div>
-
-
-          <div className="about-highlight">
-            <span>02</span>
-            <div>
-              <h3>Teach</h3>
-              <p>
-                Making AI and deep learning concepts easier to
-                understand through practical learning.
-              </p>
-            </div>
-          </div>
-
-
-          <div className="about-highlight">
-            <span>03</span>
-            <div>
-              <h3>Research</h3>
-              <p>
-                Exploring how AI can contribute to meaningful
-                research and real-world challenges.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          SKILLS / TECH STACK
-      ===================================================== */}
-
-      <section id="skills" className="skills-section">
-
-        <div className="section-heading">
-
-          <p>TECH STACK</p>
-
-          <h2>
-            Skills & <span>Technologies.</span>
-          </h2>
-
-          <p className="section-description">
-            A comprehensive overview of my technical expertise, specialized in
-            artificial intelligence, intelligent systems, and modern software development.
-          </p>
-
-        </div>
-
-
-        <div className="skills-grid">
-
-          {/* AI & ML */}
-          <div className="skills-card">
-            <div className="skills-card-header">
-              <span className="skills-icon">✦</span>
-              <h3>AI & ML</h3>
-            </div>
-            <div className="skills-list">
-              <span>Python</span>
-              <span>PyTorch</span>
-              <span>TensorFlow</span>
-              <span>Scikit-Learn</span>
-              <span>Deep Learning</span>
-              <span>Computer Vision</span>
-              <span>Natural Language Processing (NLP)</span>
-            </div>
-          </div>
-
-          {/* Generative AI */}
-          <div className="skills-card">
-            <div className="skills-card-header">
-              <span className="skills-icon">◈</span>
-              <h3>Generative AI</h3>
-            </div>
-            <div className="skills-list">
-              <span>LLMs (OpenAI, Claude, Llama)</span>
-              <span>Retrieval-Augmented Generation (RAG)</span>
-              <span>Agentic AI & AI Agents</span>
-              <span>LangChain & LlamaIndex</span>
-              <span>Prompt Engineering</span>
-              <span>Vector Databases (Chroma, Pinecone)</span>
-            </div>
-          </div>
-
-          {/* Development */}
-          <div className="skills-card">
-            <div className="skills-card-header">
-              <span className="skills-icon">⌁</span>
-              <h3>Development</h3>
-            </div>
-            <div className="skills-list">
-              <span>JavaScript / TypeScript</span>
-              <span>React</span>
-              <span>Node.js</span>
-              <span>FastAPI</span>
-              <span>Flask</span>
-              <span>Docker</span>
-              <span>Git & GitHub</span>
-              <span>REST APIs</span>
-            </div>
-          </div>
-
-          {/* Data & AI Infrastructure */}
-          <div className="skills-card">
-            <div className="skills-card-header">
-              <span className="skills-icon">⚡</span>
-              <h3>Data & AI Infrastructure</h3>
-            </div>
-            <div className="skills-list">
-              <span>SQL & NoSQL</span>
-              <span>MLOps</span>
-              <span>AWS Cloud</span>
-              <span>Hugging Face Ecosystem</span>
-              <span>Weights & Biases</span>
-              <span>Apache Spark & Pandas</span>
-              <span>CI/CD Workflows</span>
-            </div>
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          SELECTED WORK
-      ===================================================== */}
-
-      <section id="work" className="build-section">
-
-        <div className="section-heading">
-
-          <p>SELECTED WORK</p>
-
-          <h2>
-            Things I've <span>built.</span>
-          </h2>
-
-          <p className="section-description">
-            A selection of AI systems, automation workflows and
-            practical projects built to solve real problems.
-          </p>
-
-        </div>
-
-
-        <div className="build-grid">
-
-
-          {/* =================================================
-              PROJECT 01
-          ================================================= */}
-
-          <div className="build-card">
-
-            <div className="card-number">01</div>
-
-            <div className="card-icon">◉</div>
-
-            <h3>University AI Assistant</h3>
-
-            <p>
-              An AI-powered university knowledge assistant that
-              combines retrieval-augmented generation with
-              institutional documents and web information.
-            </p>
-
-            <div className="card-tags">
-              <span>RAG</span>
-              <span>FastAPI</span>
-              <span>LLMs</span>
-              <span>Python</span>
-            </div>
-
-            <div className="hero-buttons">
-              <a
-                href="https://github.com/kabalac/AIFIP-KarthiBS-ISE-UniversityAssistantRAG"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="secondary-button"
-              >
-                View Project ↗
-              </a>
-            </div>
-
-          </div>
-
-
-          {/* =================================================
-              PROJECT 02
-          ================================================= */}
-
-          <div className="build-card">
-
-            <div className="card-number">02</div>
-
-            <div className="card-icon">⌘</div>
-
-            <h3>PrinciFlow AI</h3>
-
-            <p>
-              An AI-focused workflow concept designed to streamline
-              communication, action management and follow-up using
-              intelligent automation.
-            </p>
-
-            <div className="card-tags">
-              <span>Agentic AI</span>
-              <span>Automation</span>
-              <span>Workflows</span>
-            </div>
-
-            <div className="hero-buttons">
-              <a href="#" className="secondary-button">
-                View Project ↗
-              </a>
-            </div>
-
-          </div>
-
-
-          {/* =================================================
-              PROJECT 03
-          ================================================= */}
-
-          <div className="build-card">
-
-            <div className="card-number">03</div>
-
-            <div className="card-icon">✧</div>
-
-            <h3>AI Research Projects</h3>
-
-            <p>
-              Exploring practical applications of artificial
-              intelligence, deep learning, anomaly detection,
-              NLP and intelligent systems through research.
-            </p>
-
-            <div className="card-tags">
-              <span>Deep Learning</span>
-              <span>NLP</span>
-              <span>Research</span>
-            </div>
-
-            <div className="hero-buttons">
-              <a href="#research" className="secondary-button">
-                Explore Research ↗
-              </a>
-            </div>
-
-          </div>
-
-
-          {/* =================================================
-              PROJECT 04
-          ================================================= */}
-
-          <div className="build-card">
-
-            <div className="card-number">04</div>
-
-            <div className="card-icon">⚡</div>
-
-            <h3>AI Automation</h3>
-
-            <p>
-              Practical AI workflows designed to reduce repetitive
-              work, connect tools and turn manual processes into
-              intelligent automated systems.
-            </p>
-
-            <div className="card-tags">
-              <span>AI Automation</span>
-              <span>Agents</span>
-              <span>APIs</span>
-            </div>
-
-            <div className="hero-buttons">
-              <a href="#contact" className="secondary-button">
-                Let's Build ↗
-              </a>
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          RESEARCH
-      ===================================================== */}
-
-      <section id="research" className="research-section">
-
-        <div className="section-heading">
-
-          <p>CURRENT RESEARCH</p>
-
-          <h2>
-            Exploring <span>AI for healthcare.</span>
-          </h2>
-
-          <p className="section-description">
-            Currently exploring how artificial intelligence and deep
-            learning can be applied to Alzheimer's disease and bipolar
-            disorder research, with a focus on practical approaches
-            for intelligent analysis.
-          </p>
-
-        </div>
-
-        <div className="research-grid">
-
-          {/* RESEARCH 01 */}
-
-          <div className="research-card">
-
-            <div className="card-number">01</div>
-
-            <div className="card-icon">◌</div>
-
-            <h3>AI for Alzheimer's Disease</h3>
-
-            <p>
-              Exploring AI and deep learning approaches for
-              intelligent analysis and potential early detection
-              in Alzheimer's disease research.
-            </p>
-
-            <div className="card-tags">
-              <span>AI</span>
-              <span>Deep Learning</span>
-              <span>Medical AI</span>
-            </div>
-
-          </div>
-
-
-          {/* RESEARCH 02 */}
-
-          <div className="research-card">
-
-            <div className="card-number">02</div>
-
-            <div className="card-icon">◇</div>
-
-            <h3>AI for Bipolar Disorder</h3>
-
-            <p>
-              Exploring potential applications of artificial
-              intelligence and deep learning for analysis and
-              research related to bipolar disorder.
-            </p>
-
-            <div className="card-tags">
-              <span>AI</span>
-              <span>Deep Learning</span>
-              <span>Healthcare AI</span>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* =====================================================
-          CONTACT
-      ===================================================== */}
-      <section id="contact" className="contact-section">
-
-        <div className="contact-content">
-
-          <p className="eyebrow">LET'S CONNECT</p>
-
-          <h2>
-            Let's build something
-            <span> intelligent.</span>
-          </h2>
-
-          <p className="contact-description">
-            Open to AI opportunities, collaborations, consulting projects and ideas worth building.
-          </p>
-
-          <div className="contact-actions">
-
-            <a
-              href="mailto:karthibala414@gmail.com"
-              className="primary-button"
-            >
-              Let's Work Together ↗
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/karthiakapeace"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="secondary-button"
-            >
-              LinkedIn ↗
-            </a>
-
-            <a
-              href="https://github.com/kabalac/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="secondary-button"
-            >
-              GitHub ↗
-            </a>
-
-          </div>
-
-        </div>
-
-        <div className="contact-orbit">
-
-          <div className="contact-orbit-ring ring-one"></div>
-
-          <div className="contact-orbit-ring ring-two"></div>
-
-          <div className="contact-orbit-core"></div>
-
-        </div>
-
-      </section>
-
+      <footer className="footer">
+        <span>© 2026 Karthi Balasundaram</span>
+        <span>AI · AUTOMATION · EDUCATION</span>
+        <a href="#top">BACK TO TOP ↑</a>
+      </footer>
     </div>
   );
 }
